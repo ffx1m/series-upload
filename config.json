@@ -1,0 +1,7 @@
+{
+    "endpoint_url": "https://0cb5e8a282c275a74c92aba4cc3d8c6e.r2.cloudflarestorage.com",
+    "access_key": "1d34f0b9d88ca83e072686fba2bf1ba2",
+    "secret_key": "6a7e3f4114ac0b1a973565fa82217940cd05e2f8ea062ce1f84268457bb604c5",
+    "bucket_name": "data-series",
+    "public_url": "https://series.film01-thirx.workers.dev"
+}

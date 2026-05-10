@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h2 class="text-2xl font-bold mb-6"><i class="fa-regular fa-image mr-2"></i> อัพโหลดรูปภาพ</h2>
+
+    <div class="bg-dark-panel rounded-lg p-6 border border-dark-border">
+        
+        <div class="border-2 border-dashed border-dark-border rounded-lg p-8 text-center hover:border-gray-500 transition-colors" id="drop-zone">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-500 mb-4"></i>
+            <p class="text-gray-400 mb-2">ลากไฟล์รูปภาพมาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</p>
+            <input type="file" id="image-input" accept="image/*" class="hidden">
+            <button onclick="document.getElementById('image-input').click()" class="btn-secondary mt-2">เลือกรูปภาพ</button>
+        </div>
+
+        <div id="image-preview-container" class="hidden mt-6 text-center">
+            <img id="image-preview" class="max-h-64 mx-auto rounded border border-dark-border mb-4">
+            <p id="image-name" class="text-sm text-gray-400 mb-4"></p>
+            <button onclick="uploadImage()" id="btn-upload-img" class="btn-primary w-full md:w-auto"><i class="fa-solid fa-upload mr-2"></i> อัพโหลดรูปภาพ</button>
+        </div>
+
+        <!-- Progress -->
+        <div id="img-upload-progress-container" class="hidden mt-6">
+            <div class="flex justify-between mb-1">
+                <span class="text-sm font-medium text-gray-300">กำลังอัพโหลด...</span>
+                <span class="text-sm font-medium text-gray-300" id="img-upload-percentage">0%</span>
+            </div>
+            <div class="w-full bg-dark-border rounded-full h-2.5">
+                <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" id="img-upload-progress-bar" style="width: 0%"></div>
+            </div>
+            
+            <div id="img-upload-result" class="mt-4 hidden p-4 bg-gray-800 rounded border border-gray-700">
+                <p class="text-sm text-green-400 mb-2"><i class="fa-solid fa-circle-check mr-1"></i> อัพโหลดสำเร็จ!</p>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="img-result-url" class="input-dark text-sm" readonly>
+                    <button onclick="copyUrl('img-result-url')" class="btn-secondary py-1 px-3"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const dropZone = document.getElementById('drop-zone');
+    const imageInput = document.getElementById('image-input');
+    const previewContainer = document.getElementById('image-preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    const imageName = document.getElementById('image-name');
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-blue-500');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-blue-500');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-blue-500');
+        if (e.dataTransfer.files.length) {
+            imageInput.files = e.dataTransfer.files;
+            handleImageSelection();
+        }
+    });
+
+    imageInput.addEventListener('change', handleImageSelection);
+
+    function handleImageSelection() {
+        if (imageInput.files && imageInput.files[0]) {
+            const file = imageInput.files[0];
+            imageName.textContent = file.name;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                previewContainer.classList.remove('hidden');
+                document.getElementById('img-upload-progress-container').classList.add('hidden');
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+</script>
+{% endblock %}

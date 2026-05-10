@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-6"><i class="fa-solid fa-gear mr-2"></i> ตั้งค่า API (Cloudflare R2)</h2>
+
+    <div class="bg-dark-panel rounded-lg p-6 border border-dark-border">
+        <form id="settings-form" onsubmit="saveSettings(event)">
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">S3 Endpoint URL</label>
+                <input type="text" id="endpoint_url" value="{{ config.endpoint_url }}" class="input-dark" placeholder="https://<ACCOUNT_ID>.r2.cloudflarestorage.com" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Access Key ID</label>
+                <input type="text" id="access_key" value="{{ config.access_key }}" class="input-dark" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Secret Access Key</label>
+                <input type="password" id="secret_key" value="{{ config.secret_key }}" class="input-dark" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Bucket Name</label>
+                <input type="text" id="bucket_name" value="{{ config.bucket_name }}" class="input-dark" required>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-2">Public URL (Workers / Pages)</label>
+                <input type="text" id="public_url" value="{{ config.public_url }}" class="input-dark" placeholder="https://series.film01-thirx.workers.dev" required>
+            </div>
+
+            <button type="submit" class="btn-primary w-full"><i class="fa-solid fa-save mr-2"></i> บันทึกการตั้งค่า</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

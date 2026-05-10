@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series Uploader System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#121212',
+                            panel: '#1E1E1E',
+                            border: '#333333',
+                            text: '#E0E0E0',
+                            primary: '#3B82F6',
+                            hover: '#2563EB',
+                            danger: '#EF4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bg-dark-bg { background-color: #121212; }
+            .bg-dark-panel { background-color: #1E1E1E; }
+            .border-dark-border { border-color: #333333; }
+            .text-dark-text { color: #E0E0E0; }
+        }
+        body {
+            @apply bg-dark-bg text-dark-text;
+        }
+        .input-dark {
+            @apply bg-dark-bg border border-dark-border rounded-md px-4 py-2 w-full focus:outline-none focus:border-dark-primary text-dark-text;
+        }
+        .btn-primary {
+            @apply bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors;
+        }
+        .btn-danger {
+            @apply bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition-colors;
+        }
+        .btn-secondary {
+            @apply bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded transition-colors;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-dark-panel border-r border-dark-border flex-shrink-0 hidden md:flex flex-col">
+        <div class="h-16 flex items-center px-6 border-b border-dark-border">
+            <h1 class="text-xl font-bold"><i class="fa-solid fa-cloud-arrow-up mr-2 text-blue-500"></i> Uploader</h1>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <a href="/series" class="flex items-center px-6 py-3 hover:bg-dark-border transition-colors {% if request.path == '/series' %}bg-dark-border border-r-4 border-blue-500{% endif %}">
+                <i class="fa-solid fa-film w-6"></i> Series & m3u8
+            </a>
+            <a href="/images" class="flex items-center px-6 py-3 hover:bg-dark-border transition-colors {% if request.path == '/images' %}bg-dark-border border-r-4 border-blue-500{% endif %}">
+                <i class="fa-regular fa-image w-6"></i> Images
+            </a>
+            <a href="/settings" class="flex items-center px-6 py-3 hover:bg-dark-border transition-colors {% if request.path == '/settings' %}bg-dark-border border-r-4 border-blue-500{% endif %}">
+                <i class="fa-solid fa-gear w-6"></i> Settings
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden fixed top-0 left-0 right-0 h-16 bg-dark-panel border-b border-dark-border z-10 flex items-center justify-between px-4">
+        <h1 class="text-xl font-bold"><i class="fa-solid fa-cloud-arrow-up mr-2 text-blue-500"></i> Uploader</h1>
+        <button id="mobile-menu-btn" class="text-dark-text focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-50 z-20 hidden">
+        <div class="bg-dark-panel w-64 h-full flex flex-col">
+            <div class="h-16 flex items-center justify-between px-6 border-b border-dark-border">
+                <span class="font-bold">Menu</span>
+                <button id="mobile-menu-close" class="text-dark-text focus:outline-none">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <nav class="flex-1 py-4">
+                <a href="/series" class="block px-6 py-3 hover:bg-dark-border"><i class="fa-solid fa-film w-6"></i> Series</a>
+                <a href="/images" class="block px-6 py-3 hover:bg-dark-border"><i class="fa-regular fa-image w-6"></i> Images</a>
+                <a href="/settings" class="block px-6 py-3 hover:bg-dark-border"><i class="fa-solid fa-gear w-6"></i> Settings</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden pt-16 md:pt-0">
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
